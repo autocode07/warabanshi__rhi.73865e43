@@ -8,7 +8,7 @@ from typing import List
 from rhi.commands.command import Command
 
 
-class Add(Command):
+class Add():
     def __init__(self, args: argparse.Namespace):
         super().__init__(args)
         self.command = None
