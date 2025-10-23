@@ -44,11 +44,6 @@ class Add(Command):
         ]
         histories = {num: command for (num, command) in history_lines}
 
-        if rownum is None:
-            return history_lines[-1][
-                1
-            ]  # get a last line except "history" command itself
-
         max_num = max([int(key) for key in histories.keys()])
         if 1 <= rownum <= max_num:
             return histories[str(rownum)]  # get a specified line
