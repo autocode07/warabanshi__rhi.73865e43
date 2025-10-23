@@ -37,7 +37,7 @@ class Add(Command):
 
         def split_line(line: str) -> List[str]:
             s = line.strip()
-            return [s[: s.find(" ")].strip("* "), s[s.find(" ") + 1 :].strip()]
+            return [s[: s.find(" ")].strip("* "), s[1 + s.find(" ") :].strip()]
 
         history_lines = [
             split_line(line) for line in lines if not self.is_history(line)
