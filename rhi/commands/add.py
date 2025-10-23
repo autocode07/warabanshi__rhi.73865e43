@@ -21,9 +21,6 @@ class Add(Command):
             else:
                 self.command = self.cleanup_commands(args.commands, args.num)
 
-    def is_history(self, line):
-        return True if re.match(r"^ +[0-9]+ +history", line) else False
-
     def cleanup_commands(self, inputs: io.TextIOWrapper, rownum: int = None) -> str:
         lines = [line.rstrip("\n") for line in inputs.readlines()]
 
